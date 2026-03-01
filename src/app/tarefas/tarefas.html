@@ -1,1 +1,20 @@
-<p>tarefas works!</p>
+<header>
+  <button>Adicionar Tarefa</button>
+</header>
+
+<section id="tasks">
+  <ul>
+    @if (listagemTarefas.length === 0) {
+      <h2>Nenhuma tarefa cadastrada</h2>
+    } @else {
+      @for (tarefa of listagemTarefas; track tarefa.id) {
+        <li>
+          <app-card-tarefa 
+            [titulo]="tarefa.titulo" 
+            [descricao]="tarefa.descricao" 
+          />
+        </li>
+      }
+    }
+  </ul>
+</section>
