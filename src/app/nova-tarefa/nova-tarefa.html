@@ -1,0 +1,22 @@
+<div class="backdrop" (click)="fechar()"></div>
+
+<dialog open>
+  <h2>Adicionar tarefa</h2>
+
+  <form (submit)="onSubmit()">
+    <p>
+      <label>Título</label>
+      <input type="text" id="title" name="title">
+    </p>
+
+    <p>
+      <label>Descrição</label>
+      <textarea id="descricao" name="descricao"></textarea>
+    </p>
+
+    <p class="actions">
+      <button type="button" (click)="fechar()">Fechar</button>
+      <button type="submit">Criar Tarefa</button>
+    </p>
+  </form>
+</dialog>

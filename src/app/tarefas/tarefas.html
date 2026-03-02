@@ -1,6 +1,10 @@
 <header>
-  <button>Adicionar Tarefa</button>
+  <button (click)="adicionarTarefa()">Adicionar Tarefa</button>
 </header>
+
+@if (isAdicionando) {
+  <app-nova-tarefa (close)="fecharDialogo()" />
+}
 
 <section id="tasks">
   <ul>
