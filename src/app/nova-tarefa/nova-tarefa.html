@@ -6,12 +6,12 @@
   <form (submit)="onSubmit()">
     <p>
       <label>Título</label>
-      <input type="text" id="title" name="title">
+      <input type="text" id="titulo" name="titulo" [(ngModel)]="entreTitulo">
     </p>
 
     <p>
       <label>Descrição</label>
-      <textarea id="descricao" name="descricao"></textarea>
+      <textarea id="descricao" name="descricao" [(ngModel)]="entreDescricao"></textarea>
     </p>
 
     <p class="actions">

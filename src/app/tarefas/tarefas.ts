@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { CardTarefa } from "../card-tarefa/card-tarefa";
 import { NovaTarefa } from "../nova-tarefa/nova-tarefa";
+import { TarefasService } from '../service/tarefasService';
 
 @Component({
   selector: 'app-tarefas',
@@ -12,6 +13,8 @@ export class Tarefas {
 
   isAdicionando = false;
 
+  constructor(private tarefaService: TarefasService) {}
+
   adicionarTarefa() {
     this.isAdicionando = true;
   }
@@ -20,9 +23,7 @@ export class Tarefas {
     this.isAdicionando = false;
   }
 
-  listagemTarefas = [
-  { id: "1", titulo: "Estudar Angular", descricao: "Ver episódio 4 da série" },
-  { id: "2", titulo: "Criar projeto", descricao: "Aplicar os conceitos na prática" },
-  { id: "3", titulo: "Revisar conteúdo", descricao: "Rever Data Binding e @Input()" }
-  ]
+ listagemTarefas() {
+  return this.tarefaService.listarTarefas();
+ }
 }

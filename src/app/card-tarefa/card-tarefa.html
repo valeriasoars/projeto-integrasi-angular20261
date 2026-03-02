@@ -1,12 +1,16 @@
 
-<div class="task-card">
-<div class="card">
-  <h2>{{ titulo }}</h2>
-  <p>{{ descricao }}</p>
-</div>
+<div  class="task-card">
+    <div [class.concluida]="tarefa.concluida" class="card">
+        <h2>{{ tarefa.titulo }}</h2>
+        <p>{{ tarefa.descricao }}</p>
+    </div>
 
-<div class="actions">
-  <button (click)="completarTarefa()">Completar</button>
-  <button (click)="excluirTarefa()">Excluir</button>
-</div>
+    <div class="actions">
+    @if (tarefa.concluida) {
+        <button (click)="completarTarefa()">Não concluída</button>
+        } @else {
+        <button (click)="completarTarefa()">Completar</button>
+        }
+    <button  [disabled]="tarefa.concluida" (click)="excluirTarefa()">Excluir</button>
+    </div>
 </div>

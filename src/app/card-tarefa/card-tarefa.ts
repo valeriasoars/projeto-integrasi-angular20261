@@ -1,4 +1,6 @@
 import { Component, Input } from '@angular/core';
+import { TarefaModel } from '../model/tarefaModel';
+import { TarefasService } from '../service/tarefasService';
 
 @Component({
   selector: 'app-card-tarefa',
@@ -7,14 +9,15 @@ import { Component, Input } from '@angular/core';
   styleUrl: './card-tarefa.css',
 })
 export class CardTarefa {
-@Input({ required: true }) titulo!: string
-@Input({ required: true }) descricao!: string
+@Input({required: true}) tarefa!: TarefaModel
+
+constructor(private tarefasService: TarefasService) {}
 
 completarTarefa() {
-  console.log("Tarefa feita");
+   this.tarefasService.concluirTarefa(this.tarefa.id);
 }
 
 excluirTarefa() {
-  console.log("Tarefa excluída:");
+  this.tarefasService.deletarTarefa(this.tarefa.id);
 }
 }

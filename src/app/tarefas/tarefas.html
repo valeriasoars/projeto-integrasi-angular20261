@@ -8,14 +8,13 @@
 
 <section id="tasks">
   <ul>
-    @if (listagemTarefas.length === 0) {
+    @if (listagemTarefas().length === 0) {
       <h2>Nenhuma tarefa cadastrada</h2>
     } @else {
-      @for (tarefa of listagemTarefas; track tarefa.id) {
+      @for (tarefa of listagemTarefas(); track tarefa.id) {
         <li>
           <app-card-tarefa 
-            [titulo]="tarefa.titulo" 
-            [descricao]="tarefa.descricao" 
+            [tarefa]="tarefa"
           />
         </li>
       }
